@@ -1,5 +1,7 @@
 import java.util.Scanner;
 import java.util.Stack;
+import java.util.Queue;
+import java.util.LinkedList;
 
 public class PalindromeCheckerApp {
 
@@ -11,27 +13,38 @@ public class PalindromeCheckerApp {
         System.out.println("   Welcome to Palindrome Checker ");
         System.out.println("=================================");
 
-        // UC5: Stack-Based Palindrome Checker
+        // UC6: Queue vs Stack Palindrome Checker
 
-        System.out.print("Enter a word to check palindrome using stack: ");
+        System.out.print("Enter a word: ");
         String input = scanner.nextLine();
 
         Stack<Character> stack = new Stack<>();
+        Queue<Character> queue = new LinkedList<>();
 
-        // Push characters into stack
+        // Insert characters into both data structures
         for(int i = 0; i < input.length(); i++) {
-            stack.push(input.charAt(i));
+
+            char ch = input.charAt(i);
+
+            stack.push(ch);     // LIFO
+            queue.add(ch);      // FIFO
         }
 
-        // Pop characters to form reversed string
-        String reversed = "";
+        boolean isPalindrome = true;
 
+        // Compare dequeue vs pop
         while(!stack.isEmpty()) {
-            reversed = reversed + stack.pop();
+
+            char stackChar = stack.pop();     // reverse order
+            char queueChar = queue.remove();  // original order
+
+            if(stackChar != queueChar) {
+                isPalindrome = false;
+                break;
+            }
         }
 
-        // Compare original and reversed string
-        if(input.equals(reversed)) {
+        if(isPalindrome) {
             System.out.println(input + " is a Palindrome");
         } else {
             System.out.println(input + " is NOT a Palindrome");
