@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.util.Stack;
 
 public class PalindromeCheckerApp {
 
@@ -10,33 +11,27 @@ public class PalindromeCheckerApp {
         System.out.println("   Welcome to Palindrome Checker ");
         System.out.println("=================================");
 
-        // UC4: Palindrome using Character Array and Two Pointer Technique
+        // UC5: Stack-Based Palindrome Checker
 
-        System.out.print("Enter a word to check palindrome: ");
+        System.out.print("Enter a word to check palindrome using stack: ");
         String input = scanner.nextLine();
 
-        // Convert String to char array
-        char[] characters = input.toCharArray();
+        Stack<Character> stack = new Stack<>();
 
-        int start = 0;
-        int end = characters.length - 1;
-
-        boolean isPalindrome = true;
-
-        // Two pointer comparison
-        while (start < end) {
-
-            if (characters[start] != characters[end]) {
-                isPalindrome = false;
-                break;
-            }
-
-            start++;
-            end--;
+        // Push characters into stack
+        for(int i = 0; i < input.length(); i++) {
+            stack.push(input.charAt(i));
         }
 
-        // Result
-        if (isPalindrome) {
+        // Pop characters to form reversed string
+        String reversed = "";
+
+        while(!stack.isEmpty()) {
+            reversed = reversed + stack.pop();
+        }
+
+        // Compare original and reversed string
+        if(input.equals(reversed)) {
             System.out.println(input + " is a Palindrome");
         } else {
             System.out.println(input + " is NOT a Palindrome");
