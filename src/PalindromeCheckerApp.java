@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class PalindromeCheckerApp {
 
     public static void main(String[] args) {
@@ -20,5 +22,25 @@ public class PalindromeCheckerApp {
         } else {
             System.out.println(word + " is NOT a Palindrome");
         }
+
+        // UC3: User Input Palindrome Check
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter a word to check palindrome: ");
+        String input = scanner.nextLine();
+
+        String reverseInput = "";
+
+        for(int i = input.length() - 1; i >= 0; i--) {
+            reverseInput = reverseInput + input.charAt(i);
+        }
+
+        if(input.equals(reverseInput)) {
+            System.out.println(input + " is a Palindrome");
+        } else {
+            System.out.println(input + " is NOT a Palindrome");
+        }
+
+        scanner.close();
     }
 }
