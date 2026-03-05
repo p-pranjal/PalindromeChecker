@@ -1,87 +1,97 @@
 import java.util.*;
 
-interface PalindromeStrategy {
-    boolean checkPalindrome(String input);
-}
+public class PalindromeCheckerApp {
 
-class StackStrategy implements PalindromeStrategy {
-
-    public boolean checkPalindrome(String input) {
+    // Stack Based Palindrome
+    public static boolean stackPalindrome(String input) {
 
         Stack<Character> stack = new Stack<>();
 
-        for (int i = 0; i < input.length(); i++) {
-            stack.push(input.charAt(i));
+        for(char c : input.toCharArray()) {
+            stack.push(c);
         }
 
         String reversed = "";
 
-        while (!stack.isEmpty()) {
+        while(!stack.isEmpty()) {
             reversed += stack.pop();
         }
 
         return input.equals(reversed);
     }
-}
 
-class DequeStrategy implements PalindromeStrategy {
-
-    public boolean checkPalindrome(String input) {
+    // Deque Based Palindrome
+    public static boolean dequePalindrome(String input) {
 
         Deque<Character> deque = new ArrayDeque<>();
 
-        for (int i = 0; i < input.length(); i++) {
-            deque.addLast(input.charAt(i));
+        for(char c : input.toCharArray()) {
+            deque.addLast(c);
         }
 
-        while (deque.size() > 1) {
+        while(deque.size() > 1) {
 
-            char first = deque.removeFirst();
-            char last = deque.removeLast();
-
-            if (first != last) {
+            if(deque.removeFirst() != deque.removeLast()) {
                 return false;
             }
         }
 
         return true;
     }
-}
 
-public class PalindromeCheckerApp {
+    // Two Pointer Palindrome
+    public static boolean twoPointerPalindrome(String input) {
+
+        int start = 0;
+        int end = input.length() - 1;
+
+        while(start < end) {
+
+            if(input.charAt(start) != input.charAt(end)) {
+                return false;
+            }
+
+            start++;
+            end--;
+        }
+
+        return true;
+    }
 
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("=================================");
-        System.out.println("   Palindrome Checker App ");
+        System.out.println(" Palindrome Performance Checker ");
         System.out.println("=================================");
 
         System.out.print("Enter a word: ");
         String input = scanner.nextLine();
 
-        System.out.println("\nChoose Palindrome Algorithm:");
-        System.out.println("1. Stack Strategy");
-        System.out.println("2. Deque Strategy");
+        // STACK PERFORMANCE
+        long startTime = System.nanoTime();
+        boolean stackResult = stackPalindrome(input);
+        long endTime = System.nanoTime();
+        long stackTime = endTime - startTime;
 
-        int choice = scanner.nextInt();
+        // DEQUE PERFORMANCE
+        startTime = System.nanoTime();
+        boolean dequeResult = dequePalindrome(input);
+        endTime = System.nanoTime();
+        long dequeTime = endTime - startTime;
 
-        PalindromeStrategy strategy;
+        // TWO POINTER PERFORMANCE
+        startTime = System.nanoTime();
+        boolean pointerResult = twoPointerPalindrome(input);
+        endTime = System.nanoTime();
+        long pointerTime = endTime - startTime;
 
-        if (choice == 1) {
-            strategy = new StackStrategy();
-        } else {
-            strategy = new DequeStrategy();
-        }
+        System.out.println("\nResults:");
 
-        boolean result = strategy.checkPalindrome(input);
-
-        if (result) {
-            System.out.println(input + " is a Palindrome");
-        } else {
-            System.out.println(input + " is NOT a Palindrome");
-        }
+        System.out.println("Stack Approach: " + stackResult + " | Time: " + stackTime + " ns");
+        System.out.println("Deque Approach: " + dequeResult + " | Time: " + dequeTime + " ns");
+        System.out.println("Two Pointer Approach: " + pointerResult + " | Time: " + pointerTime + " ns");
 
         scanner.close();
     }
