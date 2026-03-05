@@ -1,7 +1,6 @@
 import java.util.Scanner;
-import java.util.Stack;
-import java.util.Queue;
-import java.util.LinkedList;
+import java.util.Deque;
+import java.util.ArrayDeque;
 
 public class PalindromeCheckerApp {
 
@@ -13,32 +12,27 @@ public class PalindromeCheckerApp {
         System.out.println("   Welcome to Palindrome Checker ");
         System.out.println("=================================");
 
-        // UC6: Queue vs Stack Palindrome Checker
+        // UC7: Deque-Based Optimized Palindrome Checker
 
         System.out.print("Enter a word: ");
         String input = scanner.nextLine();
 
-        Stack<Character> stack = new Stack<>();
-        Queue<Character> queue = new LinkedList<>();
+        Deque<Character> deque = new ArrayDeque<>();
 
-        // Insert characters into both data structures
+        // Insert characters into deque
         for(int i = 0; i < input.length(); i++) {
-
-            char ch = input.charAt(i);
-
-            stack.push(ch);     // LIFO
-            queue.add(ch);      // FIFO
+            deque.addLast(input.charAt(i));
         }
 
         boolean isPalindrome = true;
 
-        // Compare dequeue vs pop
-        while(!stack.isEmpty()) {
+        // Compare front and rear elements
+        while(deque.size() > 1) {
 
-            char stackChar = stack.pop();     // reverse order
-            char queueChar = queue.remove();  // original order
+            char first = deque.removeFirst();
+            char last = deque.removeLast();
 
-            if(stackChar != queueChar) {
+            if(first != last) {
                 isPalindrome = false;
                 break;
             }
